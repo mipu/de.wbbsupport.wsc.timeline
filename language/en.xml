@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.woltlab.com" xsi:schemaLocation="http://www.woltlab.com http://www.woltlab.com/XSD/language.xsd" languagecode="en">
+	<category name="wcf.acp.menu">
+		<item name="wcf.acp.menu.link.timeline"><![CDATA[Timeline]]></item>
+		<item name="wcf.acp.menu.link.timeline.list"><![CDATA[Timeline]]></item>
+		<item name="wcf.acp.menu.link.timeline.add"><![CDATA[Add Entry]]></item>
+		<item name="wcf.acp.menu.link.timeline.category"><![CDATA[Categories]]></item>
+		<item name="wcf.acp.menu.link.timeline.category.list"><![CDATA[Categories]]></item>
+		<item name="wcf.acp.menu.link.timeline.category.add"><![CDATA[Add Category]]></item>
+	</category>
+
+	<category name="wcf.acp.timeline">
+		<item name="wcf.acp.timeline.list"><![CDATA[Timeline]]></item>
+		<item name="wcf.acp.timeline.add"><![CDATA[Add Entry]]></item>
+		<item name="wcf.acp.timeline.edit"><![CDATA[Edit Entry]]></item>
+		<item name="wcf.acp.timeline.title"><![CDATA[Title]]></item>
+		<item name="wcf.acp.timeline.date"><![CDATA[Date]]></item>
+		<item name="wcf.acp.timeline.search.query"><![CDATA[Search Term]]></item>
+		<item name="wcf.acp.timeline.delete.sure"><![CDATA[Do you really want to delete the entry <span class="confirmationObject">{$timeline->title}</span>?]]></item>
+		<item name="wcf.acp.timeline.category"><![CDATA[Category]]></item>
+		<item name="wcf.acp.timeline.displayMode"><![CDATA[Display Mode]]></item>
+		<item name="wcf.acp.timeline.displayMode.icon"><![CDATA[Icon with Content]]></item>
+		<item name="wcf.acp.timeline.displayMode.date"><![CDATA[Date Only]]></item>
+		<item name="wcf.acp.timeline.displayMode.description"><![CDATA[Choose how the timeline entry should be displayed.]]></item>
+		<item name="wcf.acp.timeline.iconSettings"><![CDATA[Icon Settings]]></item>
+		<item name="wcf.acp.timeline.colorSettings"><![CDATA[Color Settings]]></item>
+		<item name="wcf.acp.timeline.iconColor.description"><![CDATA[Color of the icon in the timeline]]></item>
+		<item name="wcf.acp.timeline.badgeColor.description"><![CDATA[Border color of the icon]]></item>
+
+		<!-- Categories -->
+		<item name="wcf.acp.timeline.category.add"><![CDATA[Add Category]]></item>
+		<item name="wcf.acp.timeline.category.edit"><![CDATA[Edit Category]]></item>
+		<item name="wcf.acp.timeline.category.list"><![CDATA[Categories]]></item>
+		<item name="wcf.acp.timeline.category.name"><![CDATA[Category Name]]></item>
+		<item name="wcf.acp.timeline.category.displayMode"><![CDATA[Display Mode]]></item>
+		<item name="wcf.acp.timeline.category.displayMode.description"><![CDATA[Choose how timeline entries in this category should be displayed.]]></item>
+		<item name="wcf.acp.timeline.category.position"><![CDATA[Position]]></item>
+		<item name="wcf.acp.timeline.category.position.description"><![CDATA[Higher numbers will display the category further down.]]></item>
+		<item name="wcf.acp.timeline.category.delete.sure"><![CDATA[Do you really want to delete the category <span class="confirmationObject">{$category->categoryName}</span>? This will also delete all entries in this category!]]></item>
+	</category>
+
+	<category name="wcf.global">
+		<item name="wcf.global.icon"><![CDATA[Icon]]></item>
+		<item name="wcf.global.isHighlight"><![CDATA[Highlight]]></item>
+
+		<item name="wcf.global.timeline.timestamp.dmy"><![CDATA[Day, Month, Year]]></item>
+		<item name="wcf.global.timeline.timestamp.dm"><![CDATA[Day, Month]]></item>
+		<item name="wcf.global.timeline.timestamp.my"><![CDATA[Month, Year]]></item>
+		<item name="wcf.global.timeline.timestamp.m"><![CDATA[Month]]></item>
+		<item name="wcf.global.timeline.timestamp.y"><![CDATA[Year]]></item>
+	</category>
+
+	<category name="wcf.acp.option">
+		<item name="wcf.acp.option.category.general.timeline"><![CDATA[Timeline]]></item>
+		<item name="wcf.acp.option.timeline_default_sort_order"><![CDATA[Default Sort Order]]></item>
+		<item name="wcf.acp.option.timeline_list_entries_per_page"><![CDATA[Entries per Page]]></item>
+		<item name="wcf.acp.option.timeline_default_date_format"><![CDATA[Date Format]]></item>
+	</category>
+
+	<category name="wcf.acp.group">
+		<item name="wcf.acp.group.option.admin.content.timeline.canManageTimeline"><![CDATA[Can manage timeline]]></item>
+	</category>
+</language>

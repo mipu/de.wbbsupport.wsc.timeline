@@ -1,0 +1,274 @@
+/* Timeline Styles for WSC 6.1 - Categories with Icon/Date Mode */
+
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.timelineSection {
+	padding: 40px 0;
+}
+
+.timeline {
+	position: relative;
+	padding: 20px 0;
+
+	&::before {
+		content: '';
+		position: absolute;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 4px;
+		height: 100%;
+		background-color: var(--wcfContentBorderColor);
+		top: 0;
+
+		@media (max-width: 1024px) {
+			display: none;
+		}
+	}
+}
+
+.timelineItem {
+	margin-bottom: 50px;
+	position: relative;
+	opacity: 0;
+
+	&.isVisible {
+		animation: fadeInUp 0.6s ease-out forwards;
+	}
+
+	&:nth-child(odd) {
+		.timelineContentLeft {
+			display: flex;
+		}
+
+		.timelineContentRight {
+			display: none;
+		}
+
+		@media (max-width: 1024px) {
+			.timelineContentLeft {
+				display: flex;
+			}
+
+			.timelineContentRight {
+				display: none;
+			}
+		}
+	}
+
+	&:nth-child(even) {
+		.timelineContentLeft {
+			display: none;
+		}
+
+		.timelineContentRight {
+			display: flex;
+		}
+
+		@media (max-width: 1024px) {
+			.timelineContentLeft {
+				display: flex;
+			}
+
+			.timelineContentRight {
+				display: none;
+			}
+		}
+	}
+
+	/* Icon Mode Layout */
+	&:not(.isDateMode) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+
+		@media (max-width: 1024px) {
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+	}
+
+	/* Date Mode Layout */
+	&.isDateMode {
+		display: flex;
+		justify-content: center;
+
+		@media (max-width: 1024px) {
+			justify-content: flex-start;
+		}
+	}
+
+	.timelineIcon {
+		flex: 0 0 64px;
+		width: 64px;
+		height: 64px;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+		z-index: 10;
+		background-color: var(--wcfPageBackground);
+		border: 3px solid;
+		margin: 0 40px;
+		box-shadow: 0 0 0 2px var(--wcfPageBackground);
+
+		@media (max-width: 1024px) {
+			position: absolute;
+			left: 0;
+			top: 0;
+		}
+
+		fa-icon {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 48px;
+			height: 48px;
+		}
+	}
+
+	.timelineContent {
+		padding: 20px;
+		background-color: var(--wcfContentBackground);
+		border: 1px solid var(--wcfContentBorderColor);
+		border-radius: 4px;
+
+		&.timelineContentLeft {
+			flex: 0 1 calc(50% - 60px);
+			margin-right: 40px;
+
+			@media (max-width: 1024px) {
+				flex: 1;
+				margin-right: 0;
+				margin-top: 0;
+				margin-left: 84px;
+				display: flex !important;
+			}
+		}
+
+		&.timelineContentRight {
+			flex: 0 1 calc(50% - 60px);
+			margin-left: 40px;
+
+			@media (max-width: 1024px) {
+				flex: 1;
+				margin-left: 84px;
+				display: flex !important;
+			}
+		}
+
+		&.timelineDateOnly {
+			flex: 0 1 auto;
+			max-width: 400px;
+			text-align: center;
+
+			@media (max-width: 1024px) {
+				max-width: 100%;
+				text-align: left;
+				flex: 1;
+			}
+		}
+	}
+
+	.timelineDate {
+		display: block;
+		font-size: 0.875rem;
+		color: var(--wcfContentDimmedText);
+		margin-bottom: 5px;
+		font-weight: 500;
+	}
+
+	.timelineTitle {
+		font-size: 1.25rem;
+		margin: 10px 0;
+		color: var(--wcfContentHeadingText);
+	}
+
+	.timelineText {
+		margin-top: 15px;
+		font-size: 0.95rem;
+		line-height: 1.6;
+		color: var(--wcfContentText);
+
+		> :first-child {
+			margin-top: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+	}
+
+	&.isHighlight {
+		.timelineIcon {
+			box-shadow: 0 0 0 2px var(--wcfPageBackground),
+						0 0 0 6px rgba(255, 235, 59, 0.3);
+			transform: scale(1.15);
+		}
+	}
+}
+
+/* Responsive Tablet */
+@media (max-width: 1024px) {
+	.timeline {
+		&::before {
+			display: none;
+		}
+	}
+
+	.timelineItem {
+		display: flex !important;
+		flex-direction: column;
+		align-items: flex-start;
+
+		.timelineContent {
+			&.timelineContentLeft,
+			&.timelineContentRight {
+				margin: 0 !important;
+				margin-left: 84px !important;
+			}
+
+			&.timelineDateOnly {
+				text-align: left;
+				margin-left: 0;
+			}
+		}
+	}
+}
+
+/* Responsive Mobile */
+@media (max-width: 480px) {
+	.timelineItem {
+		.timelineIcon {
+			width: 60px;
+			height: 60px;
+			margin: 0;
+			flex: 0 0 60px;
+
+			fa-icon {
+				width: 44px;
+				height: 44px;
+			}
+		}
+
+		.timelineContent {
+			padding: 15px;
+			margin-left: 80px !important;
+			margin-top: 10px;
+
+			&.timelineDateOnly {
+				margin-left: 0 !important;
+			}
+		}
+	}
+}

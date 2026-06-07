@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.woltlab.com" xsi:schemaLocation="http://www.woltlab.com http://www.woltlab.com/XSD/objectType.xsd">
+	<import>
+		<type>
+			<name>de.wbbsupport.wsc.timeline.content</name>
+			<definitionname>com.woltlab.wcf.message</definitionname>
+		</type>
+	</import>
+</data>

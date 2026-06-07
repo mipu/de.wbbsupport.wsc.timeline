@@ -1,0 +1,421 @@
+/* Timeline Styles for WSC 6.1 */
+
+/* Icon Timeline */
+.activityContainer {
+	margin-top: 40px;
+
+	.activity-content-container {
+		width: 100%;
+		padding-top: 5px;
+	}
+
+	.activity {
+		display: flex;
+		flex-flow: row wrap;
+		width: 100%;
+		justify-content: center;
+		position: relative;
+
+		.hidden {
+			visibility: hidden;
+		}
+
+		.slide-in-up {
+			animation-name: slideUp;
+			-webkit-animation-name: slideUp;
+			animation-duration: 1s;
+			-webkit-animation-duration: 1s;
+			animation-timing-function: ease;
+			-webkit-animation-timing-function: ease;
+			visibility: visible !important;
+		}
+
+		@media (max-width: 768px) {
+			align-items: center;
+		}
+
+		&:not(:first-child) {
+			margin-top: 60px;
+		}
+
+		@media (min-width: 769px) {
+			&::before {
+				position: absolute;
+				left: calc(50% - 1.5px);
+				content: "";
+				width: 3px;
+				background-color: var(--wcfContentBorder);
+				height: calc(100% + 5px);
+			}
+
+			&:not(:last-child)::before {
+				height: calc(100% + 60px);
+			}
+
+			&:last-child::after {
+				position: absolute;
+				left: calc(50% - 14.5px);
+				content: "";
+				width: 30px;
+				height: 3px;
+				background-color: var(--wcfContentBorder);
+				bottom: -7px;
+			}
+
+			&:first-child::before {
+				height: calc(100% + 80px);
+				top: -21px;
+			}
+		}
+
+		&.highlighted {
+			.activity-content {
+				background-color: rgba(255, 235, 59, .2);
+			}
+		}
+
+		.activity-icon {
+			flex: 0 0 64px;
+			height: 64px;
+			border-radius: 50%;
+			background-color: var(--wcfStatusErrorText);
+			z-index: 20;
+			text-align: center;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			border: 3px solid;
+			flex-shrink: 0;
+
+			fa-icon {
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				width: 48px;
+				height: 48px;
+			}
+		}
+
+		.activity-content {
+			padding: 20px;
+			border-radius: 4px;
+			border: 1px solid var(--wcfContentBorder);
+			background-color: var(--wcfContentBackground);
+
+			.activity-title {
+				font-size: 1.1rem;
+				color: var(--wcfContentHeadingText);
+				font-weight: 600;
+				margin: 0 0 10px 0;
+			}
+
+			.activity-text {
+				margin-top: 10px;
+				overflow: hidden;
+				font-size: 0.95rem;
+				line-height: 1.6;
+				color: var(--wcfContentText);
+
+				img {
+					max-width: 100%;
+				}
+
+				> :first-child {
+					margin-top: 0;
+				}
+
+				> :last-child {
+					margin-bottom: 0;
+				}
+			}
+		}
+
+		@media (min-width: 769px) {
+			.activity-content-container {
+				flex: 0 0 auto;
+				width: calc(50% - 32px);
+			}
+
+			.activity-date {
+				flex: 0 0 auto;
+				width: calc(50% - 32px);
+				padding-top: 20px;
+			}
+		}
+
+		@media (max-width: 768px) {
+			.activity-date {
+				flex: 0 0 auto;
+				width: calc(100% - 64px);
+				text-align: right;
+			}
+
+			.activity-icon {
+				order: -1;
+			}
+		}
+
+		.activity-date {
+			color: var(--wcfContentDimmedText);
+			font-size: 0.875rem;
+			font-weight: 500;
+		}
+
+		@media (min-width: 769px) {
+			&:nth-child(odd) {
+				.activity-content-container {
+					order: -2;
+
+					.activity-content {
+						width: calc(100% - 30px);
+					}
+				}
+
+				.activity-icon {
+					order: -1;
+				}
+
+				.activity-date {
+					padding-left: 30px;
+				}
+			}
+
+			&:nth-child(even) {
+				.activity-content {
+					margin-left: 30px;
+				}
+
+				.activity-date {
+					text-align: right;
+					padding-right: 30px;
+				}
+			}
+		}
+	}
+}
+
+.timelineCategoryTitle {
+	margin-bottom: 30px;
+	margin-top: 40px;
+	font-size: 1.5rem;
+	color: var(--wcfHeadingText);
+	font-weight: 600;
+
+	&:first-of-type {
+		margin-top: 0;
+	}
+}
+
+@keyframes slideUp {
+	0% {
+		transform: translateY(100%);
+	}
+	100% {
+		transform: translateY(0%);
+	}
+}
+
+/* ===================================
+ * Date Timeline - Radio Button Toggle
+ * =================================== */
+
+.timelineList {
+	list-style: none;
+	margin: 50px 0 30px 120px;
+	padding-left: 30px;
+	position: relative;
+
+	&::before {
+		content: "";
+		position: absolute;
+		left: -17px;
+		top: 0;
+		bottom: 0;
+		width: 3px;
+		background-color: var(--wcfContentBorder);
+	}
+
+	li {
+		margin: 40px 0;
+		position: relative;
+
+		p {
+			margin: 0 0 15px;
+		}
+	}
+
+	.radio {
+		display: none;
+
+		&:checked {
+			& + .relative {
+				label {
+					cursor: auto;
+					transform: translateX(42px);
+				}
+
+				.circle {
+					background: var(--wcfContentHeadingText);
+				}
+			}
+
+			& ~ .content {
+				max-height: 180px;
+				border-color: var(--wcfStatusErrorText);
+				margin-right: 20px;
+				transform: translateX(20px);
+				transition: max-height 0.4s linear, border-color 0.5s linear, transform 0.2s linear;
+
+				p {
+					max-height: 200px;
+					color: var(--wcfContentText);
+					transition: color 0.3s linear 0.3s;
+				}
+			}
+		}
+	}
+
+	.relative {
+		position: relative;
+	}
+
+	label {
+		font-size: 1.3em;
+		position: absolute;
+		z-index: 100;
+		cursor: pointer;
+		top: 20px;
+		transition: transform 0.2s linear;
+		color: var(--wcfContentHeadingText);
+		font-weight: 600;
+	}
+
+	.date {
+		margin-top: -10px;
+		top: 50%;
+		left: -158px;
+		font-size: 0.95em;
+		line-height: 20px;
+		position: absolute;
+		color: var(--wcfContentDimmedText);
+		font-weight: 500;
+	}
+
+	.circle {
+		margin-top: -10px;
+		top: 50%;
+		left: -55px;
+		width: 20px;
+		height: 20px;
+		background: var(--wcfContentBorder);
+		border: 5px solid var(--wcfStatusErrorText);
+		border-radius: 50%;
+		display: block;
+		position: absolute;
+		z-index: 20;
+		transition: background 0.3s ease;
+	}
+
+	.content {
+		max-height: 20px;
+		padding: 50px 20px 0;
+		border-color: transparent;
+		border-width: 2px;
+		border-style: solid;
+		border-radius: 0.5em;
+		position: relative;
+		transition: max-height 0.4s linear, border-color 0.5s linear;
+		overflow: hidden;
+
+		&::before,
+		&::after {
+			content: "";
+			width: 0;
+			height: 0;
+			border: solid transparent;
+			position: absolute;
+			pointer-events: none;
+			right: 100%;
+		}
+
+		&::before {
+			border-right-color: inherit;
+			border-width: 30px;
+			top: 50%;
+			margin-top: -30px;
+		}
+
+		&::after {
+			border-right-color: var(--wcfContentBackground);
+			border-width: 27px;
+			top: 50%;
+			margin-top: -27px;
+		}
+
+		p {
+			max-height: 0;
+			color: transparent;
+			text-align: justify;
+			word-break: break-word;
+			overflow: hidden;
+			margin: 0;
+		}
+	}
+
+	@media screen and (max-width: 767px) {
+		margin-left: 0;
+		padding-left: 0;
+		border-left: none;
+
+		li {
+			margin: 50px 0;
+		}
+
+		label {
+			width: 85%;
+			font-size: 1.1em;
+			white-space: nowrap;
+			text-overflow: ellipsis;
+			overflow: hidden;
+			display: block;
+			transform: translateX(18px);
+		}
+
+		.content {
+			padding-top: 45px;
+			border-color: var(--wcfStatusErrorText);
+
+			&::before,
+			&::after {
+				border: solid transparent;
+				bottom: 100%;
+			}
+
+			&::before {
+				border-bottom-color: inherit;
+				border-width: 17px;
+				top: -16px;
+				left: 50px;
+				margin-left: -17px;
+			}
+
+			&::after {
+				border-bottom-color: var(--wcfContentBackground);
+				border-width: 20px;
+				top: -20px;
+				left: 50px;
+				margin-left: -20px;
+			}
+
+			p {
+				font-size: 0.9em;
+				line-height: 1.4;
+			}
+		}
+
+		.circle,
+		.date {
+			display: none;
+		}
+	}
+}

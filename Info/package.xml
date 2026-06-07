@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<package name="de.wbbsupport.wsc.recentActivitiesBox" xmlns="http://www.woltlab.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.woltlab.com http://www.woltlab.com/XSD/5.4/package.xsd">
+	<packageinformation>
+		<packagename><![CDATA[Recent activities timeline box]]></packagename>
+		<packagename language="de"><![CDATA[Letzte Aktivitäten Zeitleisten Box]]></packagename>
+		<packagedescription><![CDATA[Shows you the last activities as a timeline in the box.]]></packagedescription>
+    <packagedescription language="de"><![CDATA[Zeigt euch die letzen Aktivitäten als Timeline in der Box an.]]></packagedescription>
+    <packageurl><![CDATA[https://wbbsupport.de/filebase/entry/111-persönliche-box/]]></packageurl>
+		<version>5.5.0</version>
+    <date>2022-07-16</date>
+    <license><![CDATA[All rights reserved]]></license>
+  </packageinformation>
+
+  <authorinformation>
+    <author>mipu</author>
+    <authorurl>https://wbbsupport.de/</authorurl>
+  </authorinformation>
+
+	<requiredpackages>
+		<requiredpackage minversion="5.4.0">com.woltlab.wcf</requiredpackage>
+	</requiredpackages>
+
+	<excludedpackages>
+		<excludedpackage version="5.6.0 Alpha 1">com.woltlab.wcf</excludedpackage>
+	</excludedpackages>
+	
+	<instructions type="install">
+		<instruction type="objectType" />
+		<instruction type="objectTypeDefinition" />
+		<instruction type="box" />
+		<instruction type="language" />
+		<instruction type="template" />
+		<instruction type="file" />
+	</instructions>
+	
+</package>
